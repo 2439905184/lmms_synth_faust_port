@@ -29,23 +29,15 @@ osc1_freq = 440 * detuneRatio(osc1_coarse,osc1_fine);
 osc2_freq = 440 * detuneRatio(osc2_coarse,osc2_fine);
 osc3_freq = 440 * detuneRatio(osc3_coarse,osc3_fine);
 
-
-/*osc_sin = os.osc(osc1_freq) * osc1_volume;
-osc_tri = os.triangle(osc1_freq) * osc1_volume;
-osc_saw = os.sawtooth(osc1_freq) * osc1_volume ;
-osc_square = os.square(osc1_freq) * osc1_volume ;*/
-
-osc1_wave_selector = vslider("osc1Wave[style:knob{'sin':0,'tri':1,'saw':2,'square':3}]",0,0,4,1);
-osc2_wave_selector = vslider("osc2Wave[style:knob{'sin':0,'tri':1,'saw':2,'square':3}]",0,0,4,1);
-osc3_wave_selector = vslider("osc3Wave[style:knob{'sin':0,'tri':1,'saw':2,'square':3}]",0,0,4,1);
+osc1_wave_selector = vslider("osc1Wave[style:knob{'sin':0,'tri':1,'saw':2,'square':3}]",0,0,3,1);
+osc2_wave_selector = vslider("osc2Wave[style:knob{'sin':0,'tri':1,'saw':2,'square':3}]",0,0,3,1);
+osc3_wave_selector = vslider("osc3Wave[style:knob{'sin':0,'tri':1,'saw':2,'square':3}]",0,0,3,1);
 wave(freq,selector) =
   (os.osc(freq),os.triangle(freq),os.sawtooth(freq),os.square(freq)):ba.selectn(4,selector);
 // 生成单声道振荡器（不应用panner）
 osc1_stereo = hgroup("osc1", wave(osc1_freq,osc1_wave_selector) * osc1_volume: sp.panner(osc1_pan));
 osc2_stereo = hgroup("osc2", wave(osc2_freq,osc2_wave_selector) * osc2_volume: sp.panner(osc2_pan));
 osc3_stereo = hgroup("osc3", wave(osc3_freq,osc3_wave_selector) * osc3_volume : sp.panner(osc3_pan));
-
-
 
 // 混合所有信号到立体声输出
 left_channel = 
